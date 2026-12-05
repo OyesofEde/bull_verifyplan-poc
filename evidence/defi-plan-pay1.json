@@ -1,0 +1,53 @@
+{
+ "block": "pt_swap",
+ "position": "pendle-pt-USDG-25MAR2027",
+ "symbol": "PT-USDG-25MAR2027",
+ "chain": "robinhood",
+ "token": "0x6982e39521a070a3c40782548bfbed6dc8f566ef",
+ "decimals": 6,
+ "maturity": "2027-03-25T00:00:00.000Z",
+ "amount": "1000",
+ "payAmount": "1",
+ "reference": {
+  "ptToSyRate": "0.989021421691372225",
+  "twapSec": 900,
+  "impliedUnderlyingPrice": "0.001011100445417908",
+  "note": "impliedUnderlyingPrice is the price per unit of the PT's underlying (the SY) in the pay asset that this payAmount implies. Compare it with the underlying's own price before you agree."
+ },
+ "band": {
+  "referenceRate": "0.989021421691372225",
+  "bandBps": 100,
+  "minRate": "0.979131207474458502",
+  "maxRate": "0.998911635908285948",
+  "observedAt": "2026-12-05T08:11:25.730Z",
+  "source": "Pendle oracle 0x5542be50420E88dd7D5B4a3D488FA6ED82F6DAc2 on robinhood, getPtToSyRate(0xc2b89e6eca583e2c232201ac557e9be58af55f4c, 900)",
+  "terms": "bull-defi-band/1\nposition: pendle-pt-USDG-25MAR2027\nreference rate: 0.989021421691372225 (Pendle oracle 0x5542be50420E88dd7D5B4a3D488FA6ED82F6DAc2 on robinhood, getPtToSyRate(0xc2b89e6eca583e2c232201ac557e9be58af55f4c, 900), observed 2026-12-05T08:11:25.730Z)\nvalid only while the rate is within +/-100 bps: 0.979131207474458502 to 0.998911635908285948"
+ },
+ "missing": [
+  {
+   "what": "token",
+   "chain": "robinhood",
+   "need": "1000",
+   "have": "0",
+   "message": "the seller holds 0 PT-USDG-25MAR2027 and the deal delivers 1000."
+  }
+ ],
+ "feasible": false,
+ "then": {
+  "method": "POST",
+  "path": "/api/v1/templates",
+  "body": {
+   "template": "delivery_vs_payment",
+   "chain": "robinhood",
+   "buyer": "0x1111111111111111111111111111111111111111",
+   "seller": "0x2222222222222222222222222222222222222222",
+   "sellToken": "0x6982e39521a070a3c40782548bfbed6dc8f566ef",
+   "sellAmount": "1000",
+   "payAsset": "usdg",
+   "payAmount": "1",
+   "terms": "bull-defi-band/1\nposition: pendle-pt-USDG-25MAR2027\nreference rate: 0.989021421691372225 (Pendle oracle 0x5542be50420E88dd7D5B4a3D488FA6ED82F6DAc2 on robinhood, getPtToSyRate(0xc2b89e6eca583e2c232201ac557e9be58af55f4c, 900), observed 2026-12-05T08:11:25.730Z)\nvalid only while the rate is within +/-100 bps: 0.979131207474458502 to 0.998911635908285948"
+  }
+ },
+ "enforcement": "Both agents' SDKs re-read the oracle rate right before open and fund and refuse outside the band (bull-defi.mjs). The delivery_vs_payment contract has no price input, so the band is not enforced onchain.",
+ "sends": "nothing"
+}
